@@ -1,6 +1,6 @@
 # Cheat on Content（Antigravity 黄金三角视频运营系统）
 
-将开源项目 [XBuilderLAB/cheat-on-content](https://github.com/XBuilderLAB/cheat-on-content) 的「打分 → 盲预测 → 发布 → T+3d 复盘 → 进化公式」可校准实验工作流完整重构为 Windows / Antigravity 原生插件，并针对短视频真实运营痛点完成了四大核心升级：
+> **声明**：本项目基于开源项目 [XBuilderLAB/cheat-on-content](https://github.com/XBuilderLAB/cheat-on-content)（MIT License）进行改进与重构，保留其「打分 → 盲预测 → 发布 → T+3d 复盘 → 进化公式」可校准实验方法论，并针对 Windows / Antigravity 插件生态与短视频真实运营痛点完成了以下四大核心升级：
 
 1. **「黄金三角」异构三模型专长分工**：
    - **DeepSeek (`dsh-subagent`)**：主审本土社会痛点与评论区玩梗传播组（`ER` / `SR` / `QL` / `SAT` / `MS` / `TS`）。
@@ -11,7 +11,7 @@
    - 自动拦截向盲评白名单 `rubric_notes.md` 写入实绩数据的泄漏行为。
    - `SessionStart` 开局自动渲染库存 Buffer 红绿灯、到期复盘提醒与置信度看板。
 3. **净室物理盲隔离（`prepare-blind-room.mjs`）**：
-   - 盲评子代理仅在 `.cheat-cache/blind-room/<id>/` 隔离目录（只含 `script.md` 与脱敏 `rubric_notes.md`）内以 `read-only` 权限运行，从沙箱层面杜绝读取 `predictions/`、`videos/`、`rubric-memo.md` 与 `audience.md`。
+   - 盲评子代理仅在系统临时目录 `%TEMP%/cheat-blind-room/<id>/` 隔离沙箱（只含 `script.md`、脱敏 `rubric_notes.md` 与确定性盲审包）内以 `read-only` 权限运行，从沙箱层面杜绝读取 `predictions/`、`videos/`、`rubric-memo.md` 与 `audience.md`。
 4. **集成 `douyin-open-cli` 官方接口与确定性校验工具**：
    - 免下载、免本地 Whisper 提取对标作品 `high_quality_text` 高质量文案与评论列表，支持确认后直接上传投稿。
    - 补齐原仓库缺失的确定性统计校验器 `scripts/validate-bump.mjs`（自动计算 Spearman 秩相关、排序一致率与成对无回归检验）。
@@ -25,3 +25,8 @@
 - `启动预测 scripts/xxx.md` — 触发 DSH + GPT 净室双盲会诊并锁定预测日志
 - `拍了 scripts/xxx.md` — 算改稿率 + Gemini 多模态审阅 `.mp4` 成片音画质量
 - `已发布` / `复盘` / `升级 rubric` / `状态`
+
+## 上游致谢与开源协议
+
+- **上游项目**：本项目基于 [XBuilderLAB/cheat-on-content](https://github.com/XBuilderLAB/cheat-on-content)（Schema `1.4`）进行改进与二次开发，感谢原作者提出的「盲预测 + 防篡改锁 + 净室复盘进化」核心方法论。
+- **开源协议**：沿用上游 [MIT License](LICENSE)。
