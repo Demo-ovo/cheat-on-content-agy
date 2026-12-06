@@ -1,0 +1,13 @@
+{
+  "name": "cheat-on-content",
+  "displayName": "Cheat on Content (黄金三角视频运营系统)",
+  "version": "1.0.0",
+  "description": "把每一条短视频变成可校准实验：盲预测、防篡改锁、T+3d 复盘与公式进化。集成黄金三角分工（DSH 审本土痛点与梗 + GPT 审叙事结构与统计审计 + Gemini 多模态视听门控与 douyin-open-cli 编排）。",
+  "logo": "assets/logo.svg",
+  "repository": "https://github.com/XBuilderLAB/cheat-on-content",
+  "suggestedPrompts": [
+    "初始化 cheat-on-content 内容校准项目",
+    "启动预测 scripts/草稿.md（DSH+GPT 双盲会诊）",
+    "状态（查看 Buffer 预警、待复盘与校准进度）"
+  ]
+}
